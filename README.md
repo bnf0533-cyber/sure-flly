@@ -1,6 +1,25 @@
 # SureFlight
 
-An event-driven flight disruption tracker with a React/TypeScript passenger dashboard, Express API, PostgreSQL persistence, private Socket.io notifications, PDF claim packages, and a simulated payment gateway.
+**Flight-disruption tracking and automated compensation claims, end to end.**
+
+SureFlight is a full-stack platform that tracks registered flights, detects qualifying delays and cancellations, generates PDF claim packages, and notifies passengers in real time. It combines a React/TypeScript dashboard with an Express API, PostgreSQL persistence, private Socket.io notifications, and a simulated payment gateway for safe end-to-end demos.
+
+## Highlights
+
+- **Real-time passenger experience** — private, JWT-authenticated Socket.io rooms deliver claim updates without page refreshes.
+- **Event-driven tracking** — scheduled activation and hourly polling isolate provider failures per flight.
+- **Transactional claims** — claim records, generated PDFs, and simulated payment results are committed together with rollback on failure.
+- **Secure by design** — bcrypt password hashing, expiring JWTs, strict Zod validation, parameterized SQL, ownership checks, and rate-limited authentication endpoints.
+- **Demo-ready** — an in-memory PostgreSQL-compatible mode and seeded sample flights run locally without external API or payment credentials.
+
+## Tech stack
+
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, TypeScript, Vite, Zustand, Tailwind CSS |
+| Backend | Node.js, Express, Socket.io, Zod, PDFKit |
+| Data | PostgreSQL, Supabase-compatible connection settings, pg-mem for local demos |
+| Quality | Backend test suite, strict TypeScript checks, Vite production build |
 
 ## Run locally
 
